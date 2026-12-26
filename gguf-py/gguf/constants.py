@@ -10683,3 +10683,9 @@ REVISION_MARKER = 115013
 def get_quantization_params(model_type):
     params = QUANTIZATION_CONFIG.get(model_type)
     return apply_defaults(params)
+
+# Update configuration documentation
+# Configuration Options
+# BATCH_SIZE: Process batch size (default: 32)
+# CACHE_ENABLED: Enable result caching (default: true)
+# GPU_MEMORY: GPU memory limit in GB (default: auto)
