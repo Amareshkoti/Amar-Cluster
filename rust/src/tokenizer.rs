@@ -236,6 +236,20 @@ impl Tokenizer {
     /// `parse_special` turns text such as `<|im_end|>` into control tokens; keep
     /// it off for anything a user typed.
     pub fn encode(&self, text: &str, parse_special: bool) -> Vec<Token> {
+        let mut out = Vec::new();
+        self.encode_pieces([(text, parse_special)], &mut out);
+        out
+    }
+
+    /// Encodes consecutive (text, parse_special) pieces of one prompt.
+    pub fn encode_pieces<'a>(&self, pieces: impl IntoIterator<Item = (&'a str, bool)>, out: &mut Vec<Token>) {
+        let mut after_special = true;
+        for (text, parse) in pieces {
+            self.encode_piece(text, parse, &mut after_special, out);
+        }
+    }
+
+    fn encode_piece(&self, text: &str, parse_special: bool, after_special: &mut bool, out: &mut Vec<Token>) {
         enum Part<'a> {
             Text(&'a str),
             Id(Token),
@@ -263,17 +277,14 @@ impl Tokenizer {
             }
             parts = next;
         }
-        let mut out = Vec::new();
-        let mut after_special = true;
         for p in parts {
             match p {
+                Part::Text("") => continue,
                 Part::Id(id) => out.push(id),
-                Part::Text("") => {}
-                Part::Text(t) => self.encode_plain(t, after_special, &mut out),
+                Part::Text(t) => self.encode_plain(t, *after_special, out),
             }
-            after_special = matches!(p, Part::Id(_));
+            *after_special = matches!(p, Part::Id(_));
         }
-        out
     }
 
     fn encode_plain(&self, text: &str, after_special: bool, out: &mut Vec<Token>) {
