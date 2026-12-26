@@ -1,0 +1,18 @@
+[package]
+name = "amar-cluster"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Distributed LLM inference across everyday devices"
+
+[dependencies]
+anyhow = "1.0"
+memmap2 = "0.9"
+serde_json = "1.0"
+
+[profile.release]
+debug = 1
+
+# Integration tests run real maths; unoptimised builds are unusably slow.
+[profile.test]
+opt-level = 2
