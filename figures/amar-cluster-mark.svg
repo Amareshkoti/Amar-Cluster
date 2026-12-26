@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Amar-cluster">
+<defs><linearGradient id="g" x1="20" y1="104" x2="100" y2="16" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0B7285"/><stop offset=".55" stop-color="#12B5A6"/><stop offset="1" stop-color="#5EE6B5"/></linearGradient></defs>
+<g fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 102 60 18l42 84"/><path d="M34 70h52.01"/></g>
+<g fill="url(#g)"><circle cx="60" cy="18" r="12"/><circle cx="18" cy="102" r="12"/><circle cx="102" cy="102" r="12"/></g>
+<circle cx="60" cy="70" r="10.5" fill="#FFC857"/>
+</svg>
