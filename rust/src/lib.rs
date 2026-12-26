@@ -5,6 +5,7 @@ pub mod gguf;
 pub mod model;
 pub mod pool;
 pub mod quant;
+pub mod ring;
 pub mod sampler;
 pub mod tokenizer;
 pub mod unicode;
