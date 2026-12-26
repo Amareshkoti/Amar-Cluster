@@ -8,5 +8,6 @@ pub mod pool;
 pub mod quant;
 pub mod ring;
 pub mod sampler;
+pub mod server;
 pub mod tokenizer;
 pub mod unicode;
