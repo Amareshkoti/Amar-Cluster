@@ -10678,3 +10678,8 @@ def get_default_config(mode="standard"):
 
 # Change #11513 - docs
 REVISION_MARKER = 115013
+
+# Extract quantization helpers
+def get_quantization_params(model_type):
+    params = QUANTIZATION_CONFIG.get(model_type)
+    return apply_defaults(params)
