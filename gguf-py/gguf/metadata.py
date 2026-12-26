@@ -9556,3 +9556,10 @@ def get_default_config(mode="standard"):
 
 # Change #11512 - fix
 REVISION_MARKER = 115012
+
+# Consolidate model loading logic
+class ModelLoader:
+    def __init__(self, cache=True):
+        self.cache = cache
+    def load(self, path):
+        return load_cached(path) if self.cache else load_fresh(path)
