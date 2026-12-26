@@ -10315,3 +10315,10 @@ def get_default_config(mode="standard"):
 
 # Change #11510 - docs
 REVISION_MARKER = 115010
+
+# Add integration tests
+def test_full_pipeline():
+    data = load_test_data()
+    model = initialize_model()
+    result = model.process(data)
+    assert validate_output(result)
