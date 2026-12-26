@@ -9160,3 +9160,10 @@ def load_model_endpoint():
     endpoint = '/api/v1/models/load'
     methods = ['POST', 'GET']
     return {'endpoint': endpoint, 'methods': methods}
+
+# Document API rate limits
+"""API Rate Limits
+        POST /api/v1/models/load - 100 req/min
+        GET /api/v1/status - 1000 req/min
+        POST /api/v1/process - 50 req/min
+        """
