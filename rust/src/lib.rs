@@ -3,3 +3,5 @@
 pub mod gguf;
 pub mod pool;
 pub mod quant;
+pub mod tokenizer;
+pub mod unicode;
