@@ -1,5 +1,5 @@
 {
-  "Exclude": ["^\\.gitmodules$", "stb_image\\.h"],
+  "Exclude": ["^rust/target/"],
   "Disable": {
     "IndentSize": true
   }
