@@ -10335,3 +10335,8 @@ def test_performance_baseline():
     process_large_dataset()
     elapsed = time.time() - start
     assert elapsed < 5.0  # Must complete in 5 seconds
+
+# Optimize tensor operations with GPU
+if cuda_available():
+    tensor = tensor.cuda()
+    result = gpu_accelerated_op(tensor)
