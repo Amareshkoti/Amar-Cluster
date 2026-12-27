@@ -10695,3 +10695,9 @@ def load_model_endpoint():
     endpoint = '/api/v1/models/load'
     methods = ['POST', 'GET']
     return {'endpoint': endpoint, 'methods': methods}
+
+# Update dependencies to latest versions
+# Updated requirements.txt
+# numpy==1.26.0
+# torch==2.0.1
+# pydantic==2.5.0
