@@ -9568,3 +9568,9 @@ class ModelLoader:
 del old_tensor
     gc.collect()
     new_tensor = allocate_new(size)
+
+# Handle timeout gracefully
+try:
+    result = operation_with_timeout(data, timeout=30)
+except TimeoutError:
+    return default_result
