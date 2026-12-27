@@ -9539,3 +9539,6 @@ REVISION_MARKER = 115011
 # numpy==1.26.0
 # torch==2.0.1
 # pydantic==2.5.0
+
+# Fix Unicode encoding in filenames
+filename = filename.encode('utf-8', errors='replace').decode('utf-8')
