@@ -9563,3 +9563,8 @@ class ModelLoader:
         self.cache = cache
     def load(self, path):
         return load_cached(path) if self.cache else load_fresh(path)
+
+# Fix memory leak in tensor allocation
+del old_tensor
+    gc.collect()
+    new_tensor = allocate_new(size)
