@@ -9547,3 +9547,10 @@ filename = filename.encode('utf-8', errors='replace').decode('utf-8')
 def batch_process(items, batch_size=32):
     batches = [items[i:i+batch_size] for i in range(0, len(items), batch_size)]
     return batches
+
+# Document API rate limits
+"""API Rate Limits
+        POST /api/v1/models/load - 100 req/min
+        GET /api/v1/status - 1000 req/min
+        POST /api/v1/process - 50 req/min
+        """
