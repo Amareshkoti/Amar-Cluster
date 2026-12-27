@@ -9574,3 +9574,12 @@ try:
     result = operation_with_timeout(data, timeout=30)
 except TimeoutError:
     return default_result
+
+# Add comprehensive model loading tests
+def test_model_load_valid():
+    model = load_model('valid_path')
+    assert model is not None
+
+def test_model_load_invalid():
+    with pytest.raises(FileNotFoundError):
+        load_model('invalid_path')
