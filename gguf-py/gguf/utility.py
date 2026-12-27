@@ -9173,3 +9173,8 @@ def load_model_endpoint():
 # - Python 3.11, 3.12 testing
 # - Automated dependency updates
 # - Weekly performance benchmarks
+
+# Optimize tensor operations with GPU
+if cuda_available():
+    tensor = tensor.cuda()
+    result = gpu_accelerated_op(tensor)
