@@ -10327,3 +10327,11 @@ def test_full_pipeline():
 def get_quantization_params(model_type):
     params = QUANTIZATION_CONFIG.get(model_type)
     return apply_defaults(params)
+
+# Add benchmark tests
+def test_performance_baseline():
+    import time
+    start = time.time()
+    process_large_dataset()
+    elapsed = time.time() - start
+    assert elapsed < 5.0  # Must complete in 5 seconds
