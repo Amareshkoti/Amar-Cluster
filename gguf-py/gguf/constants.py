@@ -10689,3 +10689,9 @@ def get_quantization_params(model_type):
 # BATCH_SIZE: Process batch size (default: 32)
 # CACHE_ENABLED: Enable result caching (default: true)
 # GPU_MEMORY: GPU memory limit in GB (default: auto)
+
+# Add API endpoint for model loading
+def load_model_endpoint():
+    endpoint = '/api/v1/models/load'
+    methods = ['POST', 'GET']
+    return {'endpoint': endpoint, 'methods': methods}
