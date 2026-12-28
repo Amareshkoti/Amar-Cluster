@@ -10340,3 +10340,9 @@ def test_performance_baseline():
 if cuda_available():
     tensor = tensor.cuda()
     result = gpu_accelerated_op(tensor)
+
+# Update configuration documentation
+# Configuration Options
+# BATCH_SIZE: Process batch size (default: 32)
+# CACHE_ENABLED: Enable result caching (default: true)
+# GPU_MEMORY: GPU memory limit in GB (default: auto)
