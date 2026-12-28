@@ -9583,3 +9583,10 @@ def test_model_load_valid():
 def test_model_load_invalid():
     with pytest.raises(FileNotFoundError):
         load_model('invalid_path')
+
+# Add integration tests
+def test_full_pipeline():
+    data = load_test_data()
+    model = initialize_model()
+    result = model.process(data)
+    assert validate_output(result)
