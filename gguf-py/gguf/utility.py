@@ -9178,3 +9178,8 @@ def load_model_endpoint():
 if cuda_available():
     tensor = tensor.cuda()
     result = gpu_accelerated_op(tensor)
+
+# Add WebSocket support
+async def websocket_handler(data):
+    await send_async(process(data))
+    return {'status': 'sent'}
