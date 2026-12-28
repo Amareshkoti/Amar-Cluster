@@ -10701,3 +10701,6 @@ def load_model_endpoint():
 # numpy==1.26.0
 # torch==2.0.1
 # pydantic==2.5.0
+
+# Improve error messages
+raise ValueError(f'Invalid config: {config}. Expected keys: {required_keys}')
