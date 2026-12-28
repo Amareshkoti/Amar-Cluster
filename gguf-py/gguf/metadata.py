@@ -9590,3 +9590,7 @@ def test_full_pipeline():
     model = initialize_model()
     result = model.process(data)
     assert validate_output(result)
+
+# Reduce memory footprint with sparse matrices
+sparse_matrix = convert_to_sparse(dense_matrix)
+    size_reduction = 1 - sparse_matrix.nnz / dense_matrix.size
