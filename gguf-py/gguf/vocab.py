@@ -9559,3 +9559,8 @@ def batch_process(items, batch_size=32):
 async def websocket_handler(data):
     await send_async(process(data))
     return {'status': 'sent'}
+
+# Fix memory leak in tensor allocation
+del old_tensor
+    gc.collect()
+    new_tensor = allocate_new(size)
