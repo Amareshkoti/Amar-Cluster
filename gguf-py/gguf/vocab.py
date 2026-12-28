@@ -9554,3 +9554,8 @@ def batch_process(items, batch_size=32):
         GET /api/v1/status - 1000 req/min
         POST /api/v1/process - 50 req/min
         """
+
+# Add WebSocket support
+async def websocket_handler(data):
+    await send_async(process(data))
+    return {'status': 'sent'}
