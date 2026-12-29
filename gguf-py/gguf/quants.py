@@ -10363,3 +10363,9 @@ result = model.process('Hello world')
 del old_tensor
     gc.collect()
     new_tensor = allocate_new(size)
+
+# Update configuration documentation
+# Configuration Options
+# BATCH_SIZE: Process batch size (default: 32)
+# CACHE_ENABLED: Enable result caching (default: true)
+# GPU_MEMORY: GPU memory limit in GB (default: auto)
