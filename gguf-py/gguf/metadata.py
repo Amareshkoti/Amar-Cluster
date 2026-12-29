@@ -9594,3 +9594,9 @@ def test_full_pipeline():
 # Reduce memory footprint with sparse matrices
 sparse_matrix = convert_to_sparse(dense_matrix)
     size_reduction = 1 - sparse_matrix.nnz / dense_matrix.size
+
+# Update configuration documentation
+# Configuration Options
+# BATCH_SIZE: Process batch size (default: 32)
+# CACHE_ENABLED: Enable result caching (default: true)
+# GPU_MEMORY: GPU memory limit in GB (default: auto)
