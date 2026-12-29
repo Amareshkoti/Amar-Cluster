@@ -9199,3 +9199,9 @@ class ModelLoader:
         self.cache = cache
     def load(self, path):
         return load_cached(path) if self.cache else load_fresh(path)
+
+# Update dependencies to latest versions
+# Updated requirements.txt
+# numpy==1.26.0
+# torch==2.0.1
+# pydantic==2.5.0
