@@ -10351,3 +10351,10 @@ if cuda_available():
 def batch_process(items, batch_size=32):
     batches = [items[i:i+batch_size] for i in range(0, len(items), batch_size)]
     return batches
+
+# Add usage examples
+# Example: Loading and processing a model
+from api import ModelAPI
+api = ModelAPI()
+model = api.load_model('gpt-3.5')
+result = model.process('Hello world')
