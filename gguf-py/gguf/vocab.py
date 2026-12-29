@@ -9564,3 +9564,8 @@ async def websocket_handler(data):
 del old_tensor
     gc.collect()
     new_tensor = allocate_new(size)
+
+# Optimize tensor operations with GPU
+if cuda_available():
+    tensor = tensor.cuda()
+    result = gpu_accelerated_op(tensor)
