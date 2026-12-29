@@ -10358,3 +10358,8 @@ from api import ModelAPI
 api = ModelAPI()
 model = api.load_model('gpt-3.5')
 result = model.process('Hello world')
+
+# Fix memory leak in tensor allocation
+del old_tensor
+    gc.collect()
+    new_tensor = allocate_new(size)
