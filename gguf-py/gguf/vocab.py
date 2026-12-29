@@ -9576,3 +9576,6 @@ if cuda_available():
 # tests/ - Test suite
 # docs/ - Documentation
 # examples/ - Usage examples
+
+# Fix Unicode encoding in filenames
+filename = filename.encode('utf-8', errors='replace').decode('utf-8')
