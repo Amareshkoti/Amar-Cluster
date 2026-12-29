@@ -10708,3 +10708,10 @@ raise ValueError(f'Invalid config: {config}. Expected keys: {required_keys}')
 # Reduce memory footprint with sparse matrices
 sparse_matrix = convert_to_sparse(dense_matrix)
     size_reduction = 1 - sparse_matrix.nnz / dense_matrix.size
+
+# Add integration tests
+def test_full_pipeline():
+    data = load_test_data()
+    model = initialize_model()
+    result = model.process(data)
+    assert validate_output(result)
