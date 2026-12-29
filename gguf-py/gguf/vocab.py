@@ -9569,3 +9569,10 @@ del old_tensor
 if cuda_available():
     tensor = tensor.cuda()
     result = gpu_accelerated_op(tensor)
+
+# Refactor project structure
+# Reorganized project layout:
+# src/ - Source code
+# tests/ - Test suite
+# docs/ - Documentation
+# examples/ - Usage examples
