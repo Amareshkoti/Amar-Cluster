@@ -9188,3 +9188,7 @@ async def websocket_handler(data):
 def batch_process(items, batch_size=32):
     batches = [items[i:i+batch_size] for i in range(0, len(items), batch_size)]
     return batches
+
+# Reduce memory footprint with sparse matrices
+sparse_matrix = convert_to_sparse(dense_matrix)
+    size_reduction = 1 - sparse_matrix.nnz / dense_matrix.size
