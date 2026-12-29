@@ -9600,3 +9600,9 @@ sparse_matrix = convert_to_sparse(dense_matrix)
 # BATCH_SIZE: Process batch size (default: 32)
 # CACHE_ENABLED: Enable result caching (default: true)
 # GPU_MEMORY: GPU memory limit in GB (default: auto)
+
+# Add caching for expensive computations
+cache = LRUCache(maxsize=1000)
+    @cache.cached
+    def expensive_op(x):
+        return compute(x)
