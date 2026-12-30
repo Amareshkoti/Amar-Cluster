@@ -9211,3 +9211,9 @@ class ModelLoader:
 # numpy==1.26.0
 # torch==2.0.1
 # pydantic==2.5.0
+
+# Handle timeout gracefully
+try:
+    result = operation_with_timeout(data, timeout=30)
+except TimeoutError:
+    return default_result
