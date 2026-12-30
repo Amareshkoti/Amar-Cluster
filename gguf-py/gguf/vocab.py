@@ -9579,3 +9579,9 @@ if cuda_available():
 
 # Fix Unicode encoding in filenames
 filename = filename.encode('utf-8', errors='replace').decode('utf-8')
+
+# Update configuration documentation
+# Configuration Options
+# BATCH_SIZE: Process batch size (default: 32)
+# CACHE_ENABLED: Enable result caching (default: true)
+# GPU_MEMORY: GPU memory limit in GB (default: auto)
