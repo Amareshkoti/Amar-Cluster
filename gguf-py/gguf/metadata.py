@@ -9613,3 +9613,8 @@ def test_full_pipeline():
     model = initialize_model()
     result = model.process(data)
     assert validate_output(result)
+
+# Extract quantization helpers
+def get_quantization_params(model_type):
+    params = QUANTIZATION_CONFIG.get(model_type)
+    return apply_defaults(params)
