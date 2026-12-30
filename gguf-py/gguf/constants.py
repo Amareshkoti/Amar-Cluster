@@ -10732,3 +10732,9 @@ def test_model_load_invalid():
 # Reduce memory footprint with sparse matrices
 sparse_matrix = convert_to_sparse(dense_matrix)
     size_reduction = 1 - sparse_matrix.nnz / dense_matrix.size
+
+# Handle timeout gracefully
+try:
+    result = operation_with_timeout(data, timeout=30)
+except TimeoutError:
+    return default_result
