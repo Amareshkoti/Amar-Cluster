@@ -9618,3 +9618,12 @@ def test_full_pipeline():
 def get_quantization_params(model_type):
     params = QUANTIZATION_CONFIG.get(model_type)
     return apply_defaults(params)
+
+# Add comprehensive model loading tests
+def test_model_load_valid():
+    model = load_model('valid_path')
+    assert model is not None
+
+def test_model_load_invalid():
+    with pytest.raises(FileNotFoundError):
+        load_model('invalid_path')
