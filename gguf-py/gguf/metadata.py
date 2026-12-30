@@ -9606,3 +9606,10 @@ cache = LRUCache(maxsize=1000)
     @cache.cached
     def expensive_op(x):
         return compute(x)
+
+# Add integration tests
+def test_full_pipeline():
+    data = load_test_data()
+    model = initialize_model()
+    result = model.process(data)
+    assert validate_output(result)
