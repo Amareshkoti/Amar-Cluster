@@ -9217,3 +9217,10 @@ try:
     result = operation_with_timeout(data, timeout=30)
 except TimeoutError:
     return default_result
+
+# Add integration tests
+def test_full_pipeline():
+    data = load_test_data()
+    model = initialize_model()
+    result = model.process(data)
+    assert validate_output(result)
