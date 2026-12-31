@@ -9224,3 +9224,9 @@ def test_full_pipeline():
     model = initialize_model()
     result = model.process(data)
     assert validate_output(result)
+
+# Add API endpoint for model loading
+def load_model_endpoint():
+    endpoint = '/api/v1/models/load'
+    methods = ['POST', 'GET']
+    return {'endpoint': endpoint, 'methods': methods}
