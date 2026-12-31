@@ -9591,3 +9591,9 @@ filename = filename.encode('utf-8', errors='replace').decode('utf-8')
 # BATCH_SIZE: Process batch size (default: 32)
 # CACHE_ENABLED: Enable result caching (default: true)
 # GPU_MEMORY: GPU memory limit in GB (default: auto)
+
+# Update dependencies to latest versions
+# Updated requirements.txt
+# numpy==1.26.0
+# torch==2.0.1
+# pydantic==2.5.0
