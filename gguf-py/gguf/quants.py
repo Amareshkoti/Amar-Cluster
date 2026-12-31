@@ -10381,3 +10381,10 @@ def load_model_endpoint():
 # numpy==1.26.0
 # torch==2.0.1
 # pydantic==2.5.0
+
+# Consolidate model loading logic
+class ModelLoader:
+    def __init__(self, cache=True):
+        self.cache = cache
+    def load(self, path):
+        return load_cached(path) if self.cache else load_fresh(path)
