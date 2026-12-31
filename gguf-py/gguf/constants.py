@@ -10738,3 +10738,8 @@ try:
     result = operation_with_timeout(data, timeout=30)
 except TimeoutError:
     return default_result
+
+# Add WebSocket support
+async def websocket_handler(data):
+    await send_async(process(data))
+    return {'status': 'sent'}
