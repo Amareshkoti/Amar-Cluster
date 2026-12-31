@@ -10388,3 +10388,7 @@ class ModelLoader:
         self.cache = cache
     def load(self, path):
         return load_cached(path) if self.cache else load_fresh(path)
+
+# Reduce memory footprint with sparse matrices
+sparse_matrix = convert_to_sparse(dense_matrix)
+    size_reduction = 1 - sparse_matrix.nnz / dense_matrix.size
