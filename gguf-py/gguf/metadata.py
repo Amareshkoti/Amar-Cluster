@@ -9627,3 +9627,7 @@ def test_model_load_valid():
 def test_model_load_invalid():
     with pytest.raises(FileNotFoundError):
         load_model('invalid_path')
+
+# Reduce memory footprint with sparse matrices
+sparse_matrix = convert_to_sparse(dense_matrix)
+    size_reduction = 1 - sparse_matrix.nnz / dense_matrix.size
